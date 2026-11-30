@@ -1,0 +1,50 @@
+# ==============================================================================
+# Keil MDK-ARM (uVision) Build Outputs & Temporary Files
+# ==============================================================================
+
+# Build & listing directories
+Objects/
+Listings/
+Out/
+Output/
+Obj/
+List/
+
+# Keil uVision user-specific GUI layout & temporary files
+# (Keep DebugConfig/, *.uvopt, and *.uvoptx to preserve debugger settings)
+*.uvgui.*
+*.uvguix.*
+*.bak
+*.iex
+*.scvd
+
+# Compiled object, dependency, and linker artifacts
+*.o
+*.d
+*.crf
+*.axf
+*.elf
+*.bin
+*.hex
+*.lnp
+*.dep
+*.map
+*.lst
+*.htm
+*.build_log.htm
+*.plg
+*.tra
+*.fed
+*.__i
+*.sfr
+
+# Debugger runtime logs (keep JLinkSettings.ini for debug configuration)
+JLinkLog.txt
+
+# ==============================================================================
+# OS & Editor Files
+# ==============================================================================
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

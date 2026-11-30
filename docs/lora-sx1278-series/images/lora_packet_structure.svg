@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 350" width="1020" height="350">
+  <defs>
+    <marker id="arrow-both" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-5%" width="106%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1020" height="350" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="510" y="34" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">
+    CẤU TRÚC GÓI TIN LORA VẬT LÝ (Datasheet Figure 6 - Trang 29)
+  </text>
+  <text x="510" y="54" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b">
+    LoRa® Physical Packet Structure (Explicit Header Mode &amp; Optional Payload CRC)
+  </text>
+
+  <!-- Top Dimension Spans -->
+  <!-- Preamble Span -->
+  <line x1="44" y1="88" x2="266" y2="88" stroke="#475569" stroke-width="1.6" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)"/>
+  <line x1="40" y1="78" x2="40" y2="106" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <line x1="270" y1="78" x2="270" y2="106" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <rect x="78" y="75" width="154" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="155" y="90" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">nPreamble + 4.25 Symbols</text>
+
+  <!-- Header Span -->
+  <line x1="274" y1="88" x2="511" y2="88" stroke="#475569" stroke-width="1.6" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)"/>
+  <line x1="515" y1="78" x2="515" y2="106" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <rect x="330" y="75" width="125" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="392.5" y="90" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">nHeader Symbols</text>
+
+  <!-- Payload Span -->
+  <line x1="519" y1="88" x2="976" y2="88" stroke="#475569" stroke-width="1.6" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)"/>
+  <line x1="980" y1="78" x2="980" y2="106" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3,2"/>
+  <rect x="684" y="75" width="128" height="22" rx="11" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="748" y="90" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" font-weight="600" fill="#334155">nPayload Symbols</text>
+
+  <!-- Main Packet Blocks -->
+  <g filter="url(#shadow)">
+    <!-- 1. Preamble -->
+    <rect x="40" y="112" width="230" height="92" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="155" y="140" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#1e3a8a">Preamble</text>
+    <text x="155" y="162" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#1e40af">(n_preamble + 4.25 symbols)</text>
+    <text x="155" y="184" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#3b82f6">Đồng bộ thời gian &amp; tần số</text>
+
+    <!-- 2. Header + Header CRC -->
+    <rect x="270" y="112" width="160" height="92" rx="0" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+    <text x="350" y="140" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#92400e">Header</text>
+    <text x="350" y="162" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#78350f">(Độ dài, CR, cờ CRC)</text>
+    <text x="350" y="184" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#b45309">Chỉ có ở Explicit Mode</text>
+
+    <rect x="430" y="112" width="85" height="92" rx="0" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="472.5" y="148" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#92400e">Header</text>
+    <text x="472.5" y="168" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#92400e">CRC</text>
+
+    <!-- 3. Payload -->
+    <rect x="515" y="112" width="320" height="92" rx="0" fill="#f0fdfa" stroke="#0d9488" stroke-width="2"/>
+    <text x="675" y="140" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="#134e4a">Payload</text>
+    <text x="675" y="162" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" fill="#0f766e">(1 .. 255 bytes dữ liệu)</text>
+    <text x="675" y="184" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#475569">Nạp từ thanh ghi RegFifo (0x00)</text>
+
+    <!-- 4. Payload CRC -->
+    <rect x="835" y="112" width="145" height="92" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+    <!-- Square left corners for seamless join with Payload -->
+    <rect x="835" y="112" width="12" height="92" fill="#f5f3ff"/>
+    <line x1="835" y1="112" x2="847" y2="112" stroke="#7c3aed" stroke-width="2"/>
+    <line x1="835" y1="204" x2="847" y2="204" stroke="#7c3aed" stroke-width="2"/>
+    <line x1="835" y1="112" x2="835" y2="204" stroke="#7c3aed" stroke-width="2"/>
+    <text x="907.5" y="140" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="14.5" font-weight="700" fill="#4c1d95">Payload CRC</text>
+    <text x="907.5" y="162" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#6d28d9">(Tùy chọn 16-bit)</text>
+    <text x="907.5" y="184" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#475569">RxPayloadCrcOn = 1</text>
+  </g>
+
+  <!-- Coding Rate Spans -->
+  <line x1="274" y1="234" x2="511" y2="234" stroke="#d97706" stroke-width="1.8" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
+  <rect x="348" y="222" width="88" height="24" rx="12" fill="#fffbeb" stroke="#fcd34d" stroke-width="1"/>
+  <text x="392" y="238" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#b45309">CR = 4/8</text>
+
+  <line x1="519" y1="234" x2="976" y2="234" stroke="#0d9488" stroke-width="1.8" marker-start="url(#arrow-teal)" marker-end="url(#arrow-teal)"/>
+  <rect x="652" y="222" width="192" height="24" rx="12" fill="#f0fdfa" stroke="#5eead4" stroke-width="1"/>
+  <text x="748" y="238" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">CR = CodingRate (4/5 .. 4/8)</text>
+
+  <!-- Full-Width SF Span -->
+  <line x1="44" y1="282" x2="976" y2="282" stroke="#475569" stroke-width="1.8" marker-start="url(#arrow-both)" marker-end="url(#arrow-both)"/>
+  <rect x="382" y="270" width="256" height="24" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+  <text x="510" y="286" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1e40af">SF = SpreadingFactor (SF6 .. SF12)</text>
+
+  <!-- Footer Note -->
+  <text x="510" y="326" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#64748b">
+    Ghi chú: Ở Implicit Header Mode (bắt buộc khi chọn SF6), khối Header + Header CRC sẽ bị lược bỏ khỏi gói tin.
+  </text>
+</svg>

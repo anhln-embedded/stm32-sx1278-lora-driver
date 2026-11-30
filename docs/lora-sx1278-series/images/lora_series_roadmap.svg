@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 300" width="1100" height="300">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="300" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="550" y="38" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">
+    LỘ TRÌNH 5 BÀI CHUYÊN ĐỀ LORA SX1278 &amp; STM32F103
+  </text>
+  <text x="550" y="58" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#64748b">
+    Từ nguyên lý điều chế CSS đến triển khai driver C hoàn chỉnh theo Semtech Datasheet Rev. 7
+  </text>
+
+  <!-- Step 1 -->
+  <g filter="url(#shadow)">
+    <rect x="28" y="88" width="184" height="168" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.8"/>
+    <rect x="28" y="88" width="184" height="34" rx="10" fill="#2563eb"/>
+    <rect x="28" y="108" width="184" height="14" fill="#2563eb"/>
+    <text x="120" y="110" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">BÀI 01</text>
+    <text x="120" y="146" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1e3a8a">Lý Thuyết LoRa PHY</text>
+    <text x="120" y="170" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• LoRa vs LoRaWAN</text>
+    <text x="120" y="189" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Điều chế CSS (-20 dB)</text>
+    <text x="120" y="208" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Tham số SF, BW, CR</text>
+    <text x="120" y="227" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Công thức Time-on-Air</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="214" y1="172" x2="238" y2="172" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 2 -->
+  <g filter="url(#shadow)">
+    <rect x="242" y="88" width="184" height="168" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+    <rect x="242" y="88" width="184" height="34" rx="10" fill="#0d9488"/>
+    <rect x="242" y="108" width="184" height="14" fill="#0d9488"/>
+    <text x="334" y="110" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">BÀI 02</text>
+    <text x="334" y="146" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#134e4a">Phần Cứng SX1278</text>
+    <text x="334" y="170" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• RF Front-End (LF)</text>
+    <text x="334" y="189" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• RFO_LF vs PA_BOOST</text>
+    <text x="334" y="208" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Bảo vệ OCP &amp; Pinout</text>
+    <text x="334" y="227" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Nguồn 3.3V &amp; Reset</text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="428" y1="172" x2="452" y2="172" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 3 -->
+  <g filter="url(#shadow)">
+    <rect x="456" y="88" width="184" height="168" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <rect x="456" y="88" width="184" height="34" rx="10" fill="#7c3aed"/>
+    <rect x="456" y="108" width="184" height="14" fill="#7c3aed"/>
+    <text x="548" y="110" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">BÀI 03</text>
+    <text x="548" y="146" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#4c1d95">SPI &amp; Thanh Ghi</text>
+    <text x="548" y="170" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• SPI Mode 0 (≤ 10 MHz)</text>
+    <text x="548" y="189" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Bản đồ thanh ghi LoRa</text>
+    <text x="548" y="208" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Tổ chức FIFO 256 byte</text>
+    <text x="548" y="227" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• RegIrqFlags &amp; DIO0–5</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="642" y1="172" x2="666" y2="172" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 4 -->
+  <g filter="url(#shadow)">
+    <rect x="670" y="88" width="184" height="168" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <rect x="670" y="88" width="184" height="34" rx="10" fill="#d97706"/>
+    <rect x="670" y="108" width="184" height="14" fill="#d97706"/>
+    <text x="762" y="110" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">BÀI 04</text>
+    <text x="762" y="146" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#78350f">Vận Hành Modem</text>
+    <text x="762" y="170" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• State Machine SX1278</text>
+    <text x="762" y="189" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Khởi tạo 16 bước</text>
+    <text x="762" y="208" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• TX, Single &amp; Cont. RX</text>
+    <text x="762" y="227" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• RSSI, SNR &amp; Quét CAD</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="856" y1="172" x2="880" y2="172" stroke="#475569" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Step 5 -->
+  <g filter="url(#shadow)">
+    <rect x="884" y="88" width="188" height="168" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="1.8"/>
+    <rect x="884" y="88" width="188" height="34" rx="10" fill="#e11d48"/>
+    <rect x="884" y="108" width="188" height="14" fill="#e11d48"/>
+    <text x="978" y="110" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">BÀI 05</text>
+    <text x="978" y="146" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#881337">Thực Hành STM32</text>
+    <text x="978" y="170" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Kiến trúc Driver 3 tầng</text>
+    <text x="978" y="189" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Node TX + Sleep (0.2 µA)</text>
+    <text x="978" y="208" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Node RX ngắt EXTI1</text>
+    <text x="978" y="227" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• LBT &amp; Checklist 6 lỗi</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="550" y="282" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b">
+    Phần cứng mục tiêu: STM32F103C8T6 (BluePill) + Semtech SX1278 (433 MHz, SPI1 + EXTI1)
+  </text>
+</svg>

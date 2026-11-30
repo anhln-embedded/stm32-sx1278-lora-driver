@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 360" width="1060" height="360">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#334155"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1060" height="360" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="530" y="36" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">
+    KIẾN TRÚC DRIVER SX1278 3 TẦNG TRÊN STM32F103 (SPL)
+  </text>
+  <text x="530" y="56" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" fill="#64748b">
+    Tách biệt logic giao thức LoRa khỏi phần cứng vi điều khiển để dễ bảo trì và porting
+  </text>
+
+  <!-- Layer 1: Application -->
+  <g filter="url(#shadow)">
+    <rect x="34" y="120" width="200" height="136" rx="10" fill="#ffffff" stroke="#e11d48" stroke-width="2"/>
+    <rect x="34" y="120" width="200" height="34" rx="10" fill="#e11d48"/>
+    <rect x="34" y="142" width="200" height="12" fill="#e11d48"/>
+    <text x="134" y="142" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">TẦNG 1: ỨNG DỤNG</text>
+    <text x="134" y="176" text-anchor="middle" font-family="'Consolas', monospace" font-size="13" font-weight="700" fill="#881337">main.c</text>
+    <text x="134" y="200" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Logic TX / RX / LBT</text>
+    <text x="134" y="218" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Xử lý cờ ngắt DIO0</text>
+    <text x="134" y="236" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Điều khiển LED PC13</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="236" y1="188" x2="282" y2="188" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Layer 2: LoRa Driver -->
+  <g filter="url(#shadow)">
+    <rect x="286" y="102" width="230" height="172" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <rect x="286" y="102" width="230" height="34" rx="10" fill="#2563eb"/>
+    <rect x="286" y="124" width="230" height="12" fill="#2563eb"/>
+    <text x="401" y="124" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#ffffff">TẦNG 2: LORA DRIVER</text>
+    <text x="401" y="158" text-anchor="middle" font-family="'Consolas', monospace" font-size="13" font-weight="700" fill="#1e3a8a">sx1278.h / sx1278.c</text>
+    <text x="401" y="182" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• SX1278_Init() &amp; SetFrequency()</text>
+    <text x="401" y="200" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• SetTxPower(), SF, BW, CR, CRC</text>
+    <text x="401" y="218" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• SX1278_Transmit() / Receive()</text>
+    <text x="401" y="236" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• GetPacketRSSI() / SNR() / CAD</text>
+    <text x="401" y="258" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" font-weight="600" fill="#2563eb">(Độc lập phần cứng MCU)</text>
+  </g>
+
+  <!-- Arrow 2 -> Register Map (Top Right) -->
+  <path d="M 518 156 L 568 156 L 568 134 L 594 134" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Arrow 2 -> HAL SPI (Bottom Right) -->
+  <path d="M 518 220 L 568 220 L 568 248 L 594 248" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Register Definitions -->
+  <g filter="url(#shadow)">
+    <rect x="598" y="84" width="216" height="100" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="598" y="84" width="216" height="30" rx="10" fill="#7c3aed"/>
+    <rect x="598" y="102" width="216" height="12" fill="#7c3aed"/>
+    <text x="706" y="104" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">BẢN ĐỒ THANH GHI</text>
+    <text x="706" y="136" text-anchor="middle" font-family="'Consolas', monospace" font-size="12.5" font-weight="700" fill="#4c1d95">sx1278_registers.h</text>
+    <text x="706" y="158" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">Địa chỉ 0x00..0x4D, bit-mask</text>
+    <text x="706" y="174" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">Mode, IRQ, SF, BW, CR, PA</text>
+  </g>
+
+  <!-- Layer 3: HAL SPI & GPIO -->
+  <g filter="url(#shadow)">
+    <rect x="598" y="200" width="216" height="114" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+    <rect x="598" y="200" width="216" height="30" rx="10" fill="#0d9488"/>
+    <rect x="598" y="218" width="216" height="12" fill="#0d9488"/>
+    <text x="706" y="220" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">TẦNG 3: HAL SPI &amp; EXTI</text>
+    <text x="706" y="250" text-anchor="middle" font-family="'Consolas', monospace" font-size="12.5" font-weight="700" fill="#134e4a">sx1278_spi.h / .c</text>
+    <text x="706" y="272" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• WriteReg / ReadReg / Burst</text>
+    <text x="706" y="290" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#475569">• Reset, Delay_ms, EXTI1_IRQ</text>
+  </g>
+
+  <!-- Arrow HAL -> Hardware -->
+  <line x1="816" y1="257" x2="854" y2="257" stroke="#334155" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <!-- Hardware Block -->
+  <g filter="url(#shadow)">
+    <rect x="858" y="148" width="174" height="166" rx="10" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <text x="945" y="176" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#38bdf8">PHẦN CỨNG STM32</text>
+    <text x="945" y="198" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#cbd5e1">STM32F103C8T6 SPL</text>
+    <line x1="876" y1="210" x2="1014" y2="210" stroke="#334155" stroke-width="1"/>
+    <text x="945" y="232" text-anchor="middle" font-family="'Consolas', monospace" font-size="11.5" fill="#f8fafc">SPI1: PA5, PA6, PA7</text>
+    <text x="945" y="252" text-anchor="middle" font-family="'Consolas', monospace" font-size="11.5" fill="#f8fafc">NSS : PA4 (Soft CS)</text>
+    <text x="945" y="272" text-anchor="middle" font-family="'Consolas', monospace" font-size="11.5" fill="#f8fafc">RST : PB0 | DIO0: PB1</text>
+    <text x="945" y="294" text-anchor="middle" font-family="'Consolas', monospace" font-size="11.5" fill="#fbbf24">SysTick: 1 ms tick</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="530" y="342" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b">
+    Để porting sang MCU khác (STM32 HAL, ESP32, nRF52), chỉ cần viết lại tầng HAL (sx1278_spi.c)
+  </text>
+</svg>

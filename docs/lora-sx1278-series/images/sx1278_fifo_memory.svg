@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" width="1000" height="450">
+  <defs>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-3%" y="-5%" width="106%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="450" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="500" y="34" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">
+    TỔ CHỨC BỘ ĐỆM FIFO 256 BYTE TRONG LORA MODE (Datasheet Figure 8 - Trang 34)
+  </text>
+  <text x="500" y="54" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12" fill="#64748b">
+    So sánh phân vùng mặc định (128B RX + 128B TX) và cấu hình Half-Duplex 256B dùng trong Driver
+  </text>
+
+  <!-- ================= LEFT PANEL: DEFAULT POR SPLIT ================= -->
+  <rect x="30" y="76" width="450" height="296" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="255" y="102" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#334155">
+    1. Cấu hình mặc định khi Reset (POR)
+  </text>
+  <text x="255" y="120" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#64748b">
+    Chia đôi RAM: 128 byte RX + 128 byte TX
+  </text>
+
+  <!-- Address labels left -->
+  <text x="72" y="148" text-anchor="end" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">0x00</text>
+  <text x="72" y="246" text-anchor="end" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">0x80</text>
+  <text x="72" y="344" text-anchor="end" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">0xFF</text>
+
+  <!-- Default RAM Stack -->
+  <g filter="url(#shadow)">
+    <!-- RX Half -->
+    <rect x="84" y="140" width="180" height="102" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+    <text x="174" y="182" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#134e4a">Vùng RX (128 byte)</text>
+    <text x="174" y="202" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#0f766e">Địa chỉ 0x00 .. 0x7F</text>
+
+    <!-- TX Half -->
+    <rect x="84" y="242" width="180" height="102" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="174" y="284" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1e3a8a">Vùng TX (128 byte)</text>
+    <text x="174" y="304" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#1d4ed8">Địa chỉ 0x80 .. 0xFF</text>
+  </g>
+
+  <!-- Pointers for Default -->
+  <line x1="306" y1="146" x2="268" y2="146" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <text x="312" y="144" font-family="'Consolas', monospace" font-size="11.5" font-weight="700" fill="#0f766e">FifoRxBaseAddr</text>
+  <text x="312" y="159" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#475569">Mặc định = 0x00</text>
+
+  <line x1="306" y1="248" x2="268" y2="248" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="312" y="246" font-family="'Consolas', monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">FifoTxBaseAddr</text>
+  <text x="312" y="261" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#475569">Mặc định = 0x80</text>
+
+  <!-- ================= RIGHT PANEL: HALF-DUPLEX 256B ================= -->
+  <rect x="510" y="76" width="460" height="296" rx="12" fill="#ffffff" stroke="#93c5fd" stroke-width="1.8"/>
+  <text x="740" y="102" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1e3a8a">
+    2. Cấu hình Half-Duplex tối đa 256 byte (Trong Driver)
+  </text>
+  <text x="740" y="120" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#3b82f6">
+    Gán cả FifoTxBaseAddr = 0x00 và FifoRxBaseAddr = 0x00
+  </text>
+
+  <!-- Address labels right -->
+  <text x="554" y="148" text-anchor="end" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">0x00</text>
+  <text x="554" y="344" text-anchor="end" font-family="'Consolas', monospace" font-size="12" font-weight="700" fill="#0f172a">0xFF</text>
+
+  <!-- Full 256B RAM -->
+  <g filter="url(#shadow)">
+    <rect x="566" y="140" width="186" height="204" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="1.8"/>
+    <!-- Active packet sub-block inside FIFO -->
+    <rect x="572" y="182" width="174" height="92" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <text x="659" y="216" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="700" fill="#92400e">Gói tin RX / TX</text>
+    <text x="659" y="236" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" fill="#78350f">RegRxNbBytes (RX)</text>
+    <text x="659" y="253" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" fill="#78350f">RegPayloadLength (TX)</text>
+    <text x="659" y="314" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#64748b">Dung lượng tối đa 255 byte</text>
+  </g>
+
+  <!-- Pointers for Half-Duplex -->
+  <line x1="792" y1="146" x2="756" y2="146" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+  <text x="798" y="143" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#1d4ed8">TxBase &amp; RxBase</text>
+  <text x="798" y="158" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#475569">Đặt cùng về 0x00</text>
+
+  <line x1="792" y1="186" x2="750" y2="186" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrow-amber)"/>
+  <text x="798" y="183" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#b45309">FifoRxCurrentAddr</text>
+  <text x="798" y="198" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#475569">Đầu gói mới nhận (RX)</text>
+
+  <line x1="792" y1="234" x2="750" y2="234" stroke="#0d9488" stroke-width="1.8" marker-end="url(#arrow-teal)"/>
+  <text x="798" y="231" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#0f766e">FifoAddrPtr (0x0D)</text>
+  <text x="798" y="246" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#475569">Con trỏ SPI Read/Write</text>
+  <text x="798" y="261" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5" fill="#475569">(tự tăng +1 khi truy cập)</text>
+
+  <!-- Bottom Warning/Rule Bar -->
+  <rect x="30" y="388" width="940" height="44" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="500" y="407" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#92400e">
+    Quy tắc FIFO theo Datasheet: Bị xóa sạch khi vào SLEEP; KHÔNG tự xóa khi chuyển giữa STANDBY / TX / RX.
+  </text>
+  <text x="500" y="424" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#78350f">
+    Khi đọc gói trong Continuous RX, luôn gán FifoAddrPtr = ReadReg(RegFifoRxCurrentAddr) rồi đọc đúng RegRxNbBytes byte.
+  </text>
+</svg>
