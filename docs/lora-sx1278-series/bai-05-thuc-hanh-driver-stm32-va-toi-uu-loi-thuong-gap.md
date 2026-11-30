@@ -14,10 +14,14 @@
 
 | Tệp Mã Nguồn | Vai Trò Trong Kiến Trúc | Phụ Thuộc Vi Điều Khiển? |
 | :--- | :--- | :---: |
-| `sx1278_registers.h` | Định nghĩa địa chỉ thanh ghi, hằng số mode, mặt nạ bit theo Datasheet | Không (100% độc lập phần cứng) |
-| `sx1278_spi.h / .c` | Khởi tạo `SPI1`, `NSS`, `NRESET`, `EXTI1 (DIO0)`, hàm `Delay_ms` và đọc/ghi burst | Có (viết bằng STM32 SPL) |
-| `sx1278.h / .c` | Khởi tạo modem, cài tần số/công suất/SF/BW/CR, truyền/nhận gói, tính RSSI/SNR | Không (chỉ gọi qua API của HAL) |
-| `main.c` | Logic ứng dụng (Node phát cảm biến, Gateway thu, LED trạng thái, UART...) | Tùy ứng dụng |
+| [sx1278_registers.h](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278_registers.h) | Định nghĩa địa chỉ thanh ghi, hằng số mode, mặt nạ bit theo Datasheet | Không (100% độc lập phần cứng) |
+| [sx1278_spi.h](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278_spi.h) / [sx1278_spi.c](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278_spi.c) | Khởi tạo `SPI1`, `NSS`, `NRESET`, `EXTI1 (DIO0)`, hàm `Delay_ms` và đọc/ghi burst | Có (viết bằng STM32 SPL) |
+| [sx1278.h](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278.h) / [sx1278.c](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278.c) | Khởi tạo modem, cài tần số/công suất/SF/BW/CR, truyền/nhận gói, tính RSSI/SNR | Không (chỉ gọi qua API của HAL) |
+| [main.c](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/main.c) | Logic ứng dụng (Node phát cảm biến, Gateway thu, LED trạng thái, UART...) | Tùy ứng dụng |
+
+> [!TIP]
+> **Tải toàn bộ project Keil MDK-ARM và mã nguồn mẫu trên GitHub:**
+> [https://github.com/anhln-embedded/stm32-sx1278-lora-driver](https://github.com/anhln-embedded/stm32-sx1278-lora-driver)
 
 ---
 

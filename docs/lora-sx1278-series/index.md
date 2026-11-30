@@ -42,6 +42,7 @@ Chuyên đề này được biên soạn bám sát **Semtech SX1276/77/78/79 Dat
 - **Vi điều khiển**: 2 kit STM32F103C8T6 (BluePill) kèm mạch nạp ST-Link V2.
 - **Module RF**: 2 module SX1278 `433 MHz` (ví dụ Ra-01 hoặc Ra-02) kèm anten `433 MHz` trở kháng `50 Ω`.
 - **Phần mềm**: Keil MDK-ARM (uVision 5) sử dụng STM32F10x Standard Peripheral Library (SPL).
+- **Mã nguồn mẫu đầy đủ (GitHub)**: [stm32-sx1278-lora-driver](https://github.com/anhln-embedded/stm32-sx1278-lora-driver) (bao gồm toàn bộ driver C trong `USER/`, project Keil uVision trong `MDK/` và tài liệu chuyên đề trong `docs/`).
 
 > [!CAUTION]
 > Trước khi cấp nguồn cho mạch thực hành, luôn kiểm tra hai nguyên tắc an toàn phần cứng:

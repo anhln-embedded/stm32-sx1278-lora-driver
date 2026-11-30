@@ -19,7 +19,7 @@ Theo **Table 16** và **Figures 9–11** trong Datasheet SX1278, modem LoRa vậ
 
 ## 2. Quy Trình Khởi Tạo Modem Chuẩn Datasheet
 
-Một hàm khởi tạo `SX1278_Init()` chuẩn phải thực hiện lần lượt theo trình tự 16 bước để đảm bảo chip thoát khỏi trạng thái FSK mặc định và vào đúng băng tần, đúng công suất:
+Một hàm khởi tạo `SX1278_Init()` chuẩn (xem đầy đủ trong [sx1278.h](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278.h) và [sx1278.c](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278.c)) phải thực hiện lần lượt theo trình tự 16 bước để đảm bảo chip thoát khỏi trạng thái FSK mặc định và vào đúng băng tần, đúng công suất:
 
 ```c
 // Khởi tạo phần cứng, kiểm tra RegVersion == 0x12 và cấu hình modem LoRa

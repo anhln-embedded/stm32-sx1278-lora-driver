@@ -30,7 +30,7 @@ SX1278 hỗ trợ 3 chế độ truy cập trong khi kéo giữ `NSS = LOW`:
 
 ### 1.2 Triển khai tầng HAL SPI1 trên STM32F103 (SPL)
 
-Đoạn mã dưới đây khởi tạo đầy đủ `SPI1`, `NSS (PA4)`, `RESET (PB0)`, `DIO0 (PB1 - EXTI1)` và các hàm đọc/ghi Single + Burst:
+Đoạn mã dưới đây (xem bản đầy đủ tại [sx1278_spi.h](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278_spi.h) và [sx1278_spi.c](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278_spi.c)) khởi tạo `SPI1`, `NSS (PA4)`, `RESET (PB0)`, `DIO0 (PB1 - EXTI1)` và các hàm đọc/ghi Single + Burst:
 
 ```c
 // Khởi tạo SPI1 Mode 0 (4.5 MHz), NSS (PA4), RESET (PB0) và DIO0 EXTI1 (PB1)
@@ -208,7 +208,7 @@ Bảng tổng hợp các thanh ghi LoRa cốt lõi:
 | `0x42` | `RegVersion` | `0x12` | Phiên bản silicon chip (`0x12`) |
 | `0x4D` | `RegPaDac` | `0x84` | `0x84` = chuẩn (`≤ +17 dBm`); `0x87` = bật `+20 dBm` |
 
-Định nghĩa thanh ghi chuẩn trong file `sx1278_registers.h`:
+Định nghĩa thanh ghi chuẩn trong file [sx1278_registers.h](https://github.com/anhln-embedded/stm32-sx1278-lora-driver/blob/main/USER/sx1278_registers.h):
 
 ```c
 // Trích xuất định nghĩa thanh ghi & mặt nạ bit LoRa cho SX1278
