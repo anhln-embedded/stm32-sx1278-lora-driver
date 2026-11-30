@@ -35,8 +35,8 @@ Theo **Table 33** và **Figure 40** Datasheet, trên SX1278 có 2 bộ khuếch 
 
 | Chân Ngõ Ra | Bit `PaSelect` (`RegPaConfig[7]`) | Dải Công Suất | Đặc Tính Kỹ Thuật & Công Thức |
 | :--- | :---: | :---: | :--- |
-| **`RFO_LF`** (Pin 28) | `0` | `-4` đến `+14/+15 dBm` | Hiệu suất cao, không qua ổn áp `VR_PA` (công suất thay đổi theo `VDD`)<br>`Pmax = 10.8 + 0.6 × MaxPower`<br>`Pout = Pmax - (15 - OutputPower)` |
-| **`PA_BOOST`** (Pin 27) | `1` | `+2` đến `+17 dBm` (liên tục)<br>`+20 dBm` (High Power) | Dùng bộ ổn áp nội `VR_PA` (ổn định `±1 dB` theo `VDD 2.4–3.7 V` và `-40..+85°C`)<br>`Pout = 17 - (15 - OutputPower)` |
+| **`RFO_LF`** (Pin 28) | `0` | -4 đến +14/+15 dBm | Hiệu suất cao, không qua ổn áp `VR_PA` (công suất thay đổi theo `VDD`)<br>$P_{max} = 10.8 + 0.6 \times \text{MaxPower}$ (dBm)<br>$P_{out} = P_{max} - (15 - \text{OutputPower})$ (dBm) |
+| **`PA_BOOST`** (Pin 27) | `1` | +2 đến +17 dBm (liên tục)<br>+20 dBm (High Power) | Dùng bộ ổn áp nội `VR_PA` (ổn định ±1 dB theo `VDD` 2.4–3.7 V và -40..+85°C)<br>$P_{out} = 17 - (15 - \text{OutputPower})$ (dBm) |
 
 > [!IMPORTANT]
 > **Lưu ý thiết kế mạch module thương mại:**
@@ -48,11 +48,17 @@ Theo **Table 33** và **Figure 40** Datasheet, trên SX1278 có 2 bộ khuếch 
 
 ### 2.3 Bộ bảo vệ quá dòng Over Current Protection (`RegOcp`)
 
-Để bảo vệ tầng PA khi tải anten bị hở/ngắn mạch hoặc bảo vệ nguồn pin dòng xả thấp, SX1278 tích hợp mạch giới hạn dòng `OCP` tại thanh ghi `RegOcp` (`0x0B`), điều khiển qua `OcpOn` (`bit 5`) và `OcpTrim` (`bits 4:0`):
+Để bảo vệ tầng PA khi tải anten bị hở/ngắn mạch hoặc bảo vệ nguồn pin dòng xả thấp, SX1278 tích hợp mạch giới hạn dòng OCP tại thanh ghi `RegOcp` (`0x0B`), điều khiển qua `OcpOn` (bit 5) và `OcpTrim` (bits 4:0):
 
-- Nếu `OcpTrim ≤ 15`: `I_max = 45 + 5 × OcpTrim [mA]` (`45` đến `120 mA`; mặc định `0x0B` → `100 mA`).
-- Nếu `15 < OcpTrim ≤ 27`: `I_max = -30 + 10 × OcpTrim [mA]` (`130` đến `240 mA`).
-- Nếu `OcpTrim > 27`: `I_max = 240 mA`.
+- Nếu `OcpTrim` ≤ 15 (từ 45 đến 120 mA; mặc định `0x0B` → 100 mA):
+
+$$I_{max} = 45 + 5 \times \text{OcpTrim} \quad (\text{mA})$$
+
+- Nếu 15 < `OcpTrim` ≤ 27 (từ 130 đến 240 mA):
+
+$$I_{max} = -30 + 10 \times \text{OcpTrim} \quad (\text{mA})$$
+
+- Nếu `OcpTrim` > 27: $I_{max} = 240\text{ mA}$.
 
 > [!TIP]
 > Giá trị `I_max` chỉ giới hạn dòng cho riêng khối PA (tổng dòng chip tối đa bằng `I_max + IDDFS`). Khi phát `+17 dBm` hoặc `+20 dBm` (`IDDT` từ `90 mA` đến `120 mA`), cần chỉnh `OcpTrim` lên `140 mA` trở lên (ví dụ `0x20 | 0x11` hoặc `0x20 | 0x1B`) để OCP không bóp nghẹt công suất đỉnh.
@@ -129,4 +135,4 @@ void SX1278_Reset(void)
 
 ---
 
-⬅️ [Bài 01: Tổng quan công nghệ LoRa và các tham số lớp vật lý (PHY)](/chuyen-de/lora-sx1278/bai-01-tong-quan-lora-va-tham-so-phy) | ➡️ [Bài 03: Giao thức SPI, bản đồ thanh ghi và FIFO 256 byte trên SX1278](/chuyen-de/lora-sx1278/bai-03-giao-tiep-spi-va-ban-do-thanh-ghi-sx1278)
+👉 **Bài tiếp theo: Bài 03 — Giao thức SPI, bản đồ thanh ghi và FIFO 256 byte trên SX1278**

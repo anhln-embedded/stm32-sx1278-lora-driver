@@ -20,13 +20,13 @@ Chuyên đề này được biên soạn bám sát **Semtech SX1276/77/78/79 Dat
   <img src="images/lora_series_roadmap.svg" width="900" alt="Lộ trình 5 bài chuyên đề LoRa SX1278 và STM32F103">
 </p>
 
-| Bài Học | Chủ Đề Trọng Tâm | Liên Kết Đọc Bài |
+| Bài Học | Tên Bài Viết | Chủ Đề Trọng Tâm |
 | :---: | :--- | :--- |
-| **Bài 01** | Phân biệt LoRa vs LoRaWAN, điều chế CSS, 3 tham số `SF`/`BW`/`CR`, công thức và bài toán `Time-on-Air` | [Bài 01: Tổng quan công nghệ LoRa và các tham số lớp vật lý (PHY)](/chuyen-de/lora-sx1278/bai-01-tong-quan-lora-va-tham-so-phy) |
-| **Bài 02** | Biến thể SX1278, RF Front-End (`RFO_LF` vs `PA_BOOST`), bảo vệ `OCP`, sơ đồ chân QFN-28, nguồn và Reset | [Bài 02: Kiến trúc phần cứng Semtech SX1278 và ghép nối STM32F103](/chuyen-de/lora-sx1278/bai-02-kien-truc-phan-cung-sx1278-va-stm32) |
-| **Bài 03** | Giao thức SPI Mode 0, bản đồ thanh ghi LoRa (`0x00`–`0x4D`), quản lý FIFO 256 byte, ngắt `RegIrqFlags` và `DIO0–DIO5` | [Bài 03: Giao thức SPI, bản đồ thanh ghi và FIFO 256 byte trên SX1278](/chuyen-de/lora-sx1278/bai-03-giao-tiep-spi-va-ban-do-thanh-ghi-sx1278) |
-| **Bài 04** | Máy trạng thái LoRa, quy trình khởi tạo 16 bước, TX, Single/Continuous RX, công thức RSSI/SNR và CAD | [Bài 04: Máy trạng thái, quy trình khởi tạo, truyền nhận và tính RSSI/SNR](/chuyen-de/lora-sx1278/bai-04-quy-trinh-khoi-tao-truyen-nhan-va-rssi-snr) |
-| **Bài 05** | Kiến trúc driver 3 tầng, code mẫu TX tiết kiệm pin, RX ngắt ngoài `EXTI1`, Listen-Before-Talk với CAD và checklist debug | [Bài 05: Thực hành xây dựng ứng dụng LoRa trên STM32F103 và xử lý lỗi thực chiến](/chuyen-de/lora-sx1278/bai-05-thuc-hanh-driver-stm32-va-toi-uu-loi-thuong-gap) |
+| **Bài 01** | **Tổng quan công nghệ LoRa và các tham số lớp vật lý (PHY)** | Phân biệt LoRa vs LoRaWAN, điều chế CSS, 3 tham số SF/BW/CR, công thức và bài toán Time-on-Air |
+| **Bài 02** | **Kiến trúc phần cứng Semtech SX1278 và ghép nối STM32F103** | Biến thể SX1278, RF Front-End (`RFO_LF` vs `PA_BOOST`), bảo vệ `OCP`, sơ đồ chân QFN-28, nguồn và Reset |
+| **Bài 03** | **Giao thức SPI, bản đồ thanh ghi và FIFO 256 byte trên SX1278** | Giao thức SPI Mode 0, bản đồ thanh ghi LoRa (`0x00`–`0x4D`), quản lý FIFO 256 byte, ngắt `RegIrqFlags` và `DIO0–DIO5` |
+| **Bài 04** | **Máy trạng thái, quy trình khởi tạo, truyền nhận và tính RSSI/SNR** | Máy trạng thái LoRa, quy trình khởi tạo 16 bước, TX, Single/Continuous RX, công thức RSSI/SNR và CAD |
+| **Bài 05** | **Thực hành xây dựng ứng dụng LoRa trên STM32F103 và xử lý lỗi thực chiến** | Kiến trúc driver 3 tầng, code mẫu TX tiết kiệm pin, RX ngắt ngoài `EXTI1`, Listen-Before-Talk với CAD và checklist debug |
 
 ---
 
@@ -50,4 +50,4 @@ Chuyên đề này được biên soạn bám sát **Semtech SX1276/77/78/79 Dat
 
 ---
 
-👉 Bắt đầu ngay với [Bài 01: Tổng quan công nghệ LoRa và các tham số lớp vật lý (PHY)](/chuyen-de/lora-sx1278/bai-01-tong-quan-lora-va-tham-so-phy).
+👉 **Bài tiếp theo: Bài 01 — Tổng quan công nghệ LoRa và các tham số lớp vật lý (PHY)**

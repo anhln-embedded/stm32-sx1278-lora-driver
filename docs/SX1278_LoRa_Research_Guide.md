@@ -88,40 +88,45 @@ LoRa sử dụng mã sửa lỗi tiến vòng (Cyclic Error Coding) để phát 
 
 Theo mục **4.1.1.5** và **4.1.1.7** trong Datasheet SX1278:
 
-1. **Tốc độ Symbol (`Rs`) và Chu kỳ Symbol (`Ts`)**:
-   - `Rs = BW / (2^SF)` (đơn vị: symbols/s, với `BW` tính bằng Hz)
-   - `Ts = 1 / Rs = (2^SF) / BW` (đơn vị: giây)
-   - Tốc độ chip bằng đúng `BW` (1 chip mỗi giây trên mỗi Hz băng thông).
+1. **Tốc độ Symbol ($R_s$) và Chu kỳ Symbol ($T_s$)**:
 
-2. **Tốc độ Bit danh định (`Rb`)**:
-   - `Rb = SF × (BW / (2^SF)) × (4 / (4 + CR))` (với `CR ∈ {1, 2, 3, 4}`)
+$$R_s = \frac{BW}{2^{SF}} \quad (\text{symbols/s}), \qquad T_s = \frac{1}{R_s} = \frac{2^{SF}}{BW} \quad (\text{giây})$$
 
-3. **Thời gian phát gói tin (Time-on-Air - `T_packet`)**:
-   - Thời gian Preamble:
-     `T_preamble = (n_preamble + 4.25) × Ts`
-   - Số symbol của phần Payload (+ Header nếu bật):
-     `n_payload = 8 + max( ceil((8 × PL - 4 × SF + 28 + 16 × CRC - 20 × IH) / (4 × (SF - 2 × DE))) × (CR + 4), 0 )`
-     Trong đó:
-     - `PL`: Số byte payload (`1` đến `255`).
-     - `SF`: `6` đến `12`.
-     - `CRC`: `1` nếu bật CRC payload, `0` nếu tắt.
-     - `IH`: `0` nếu dùng Explicit Header, `1` nếu dùng Implicit Header.
-     - `DE`: `1` nếu bật `LowDataRateOptimize` (bắt buộc khi `Ts > 16 ms`), `0` nếu tắt.
-     - `CR`: `1` (`4/5`), `2` (`4/6`), `3` (`4/7`), `4` (`4/8`).
-   - Tổng thời gian phát sóng:
-     `T_payload = n_payload × Ts`
-     `T_packet = T_preamble + T_payload`
+Tốc độ chip bằng đúng $BW$ (1 chip mỗi giây trên mỗi Hz băng thông).
+
+2. **Tốc độ Bit danh định ($R_b$)**:
+
+$$R_b = SF \times \frac{BW}{2^{SF}} \times \frac{4}{4 + CR} \quad (\text{bps}), \quad CR \in \{1, 2, 3, 4\}$$
+
+3. **Thời gian phát gói tin (Time-on-Air - $T_{packet}$)**:
+
+$$T_{packet} = T_{preamble} + T_{payload}$$
+
+Trong đó:
+
+$$T_{preamble} = (n_{preamble} + 4.25) \times T_s, \qquad T_{payload} = n_{payload} \times T_s$$
+
+$$n_{payload} = 8 + \max\left( \left\lceil \frac{8PL - 4SF + 28 + 16CRC - 20IH}{4(SF - 2DE)} \right\rceil \times (CR + 4),\; 0 \right)$$
+
+*Trong đó:*
+- $PL$: Số byte payload (1 đến 255).
+- $SF$: Spreading Factor (6 đến 12).
+- $CRC$: 1 nếu bật CRC payload, 0 nếu tắt.
+- $IH$: 0 nếu dùng Explicit Header, 1 nếu dùng Implicit Header.
+- $DE$: 1 nếu bật `LowDataRateOptimize` (**bắt buộc khi $T_s > 16\text{ ms}$**), 0 nếu tắt.
+- $CR$: 1 (4/5), 2 (4/6), 3 (4/7), 4 (4/8).
 
 **Ví dụ tính thực tế với cấu hình mặc định trong project (`USER/main.c`):**
-- Cấu hình: `BW = 125 kHz` (`125000 Hz`), `SF = 7`, `CR = 4/5` (`CR = 1`), `n_preamble = 8`, `CRC = 1`, `IH = 0`, `DE = 0`, gửi chuỗi `"Hello LoRa #1"` (`PL = 13 bytes`).
-- `Ts = 2^7 / 125000 = 128 / 125000 = 1.024 ms` (nhỏ hơn `16 ms`, không cần `LowDataRateOptimize`).
-- `T_preamble = (8 + 4.25) × 1.024 ms = 12.544 ms`.
-- Tử số payload: `8×13 - 4×7 + 28 + 16×1 - 20×0 = 104 - 28 + 28 + 16 = 120`.
-- Mẫu số: `4 × (7 - 0) = 28`.
-- `ceil(120 / 28) = ceil(4.2857) = 5`.
-- `n_payload = 8 + 5 × (1 + 4) = 8 + 25 = 33 symbols`.
-- `T_payload = 33 × 1.024 ms = 33.792 ms`.
-- Tổng thời gian chiếm kênh `T_packet = 12.544 + 33.792 = 46.336 ms`.
+
+Cấu hình: **BW = 125 kHz** (125000 Hz), **SF = 7**, **CR = 4/5** ($CR = 1$), $n_{preamble} = 8$, $CRC = 1$, $IH = 0$, $DE = 0$, gửi chuỗi `"Hello LoRa #1"` (**PL = 13 bytes**):
+
+$$T_s = \frac{2^7}{125000} = 1.024\text{ ms} \quad (\text{vì } T_s < 16\text{ ms nên } DE = 0)$$
+
+$$T_{preamble} = (8 + 4.25) \times 1.024 = 12.544\text{ ms}$$
+
+$$n_{payload} = 8 + \left\lceil \frac{8(13) - 4(7) + 28 + 16(1) - 20(0)}{4(7 - 0)} \right\rceil \times (1 + 4) = 8 + \left\lceil \frac{120}{28} \right\rceil \times 5 = 33\text{ symbols}$$
+
+$$T_{payload} = 33 \times 1.024 = 33.792\text{ ms}, \qquad T_{packet} = 12.544 + 33.792 = 46.336\text{ ms}$$
 
 ---
 
@@ -427,19 +432,19 @@ SX1278 hỗ trợ hai cơ chế thu với mục đích sử dụng hoàn toàn k
 
 Theo mục **3.5.5** và mô tả thanh ghi `0x19`–`0x1B` của Datasheet:
 
-1. **Tính SNR (`dB`)**:
-   Thanh ghi `RegPktSnrValue` (`0x19`) là số nguyên **có dấu 8-bit dạng bù 2 (`int8_t`)**, giá trị gấp 4 lần SNR thực tế:
-   `SNR (dB) = ((int8_t)ReadReg(0x19)) × 0.25`
+1. **Tính SNR (dB)**: Thanh ghi `RegPktSnrValue` (`0x19`) là số nguyên có dấu 8-bit (`int8_t`), giá trị gấp 4 lần SNR thực tế:
 
-2. **Tính RSSI của gói tin (`Packet Strength`, `dBm`)**:
-   - Với **SX1278** dùng cổng tần số thấp (**LF port**, `< 525 MHz`), hằng số nền là **`-164`** (với cổng HF `868/915 MHz` trên SX1276 là `-157`):
-   - Đọc `pktRssi = ReadReg(0x1A)` (`uint8_t`):
-     - Nếu `SNR < 0` (tín hiệu nằm dưới ngưỡng nhiễu nền):
-       `RSSI (dBm) = -164 + pktRssi + SNR` (tức `-164 + pktRssi + PacketSnr × 0.25`)
-     - Nếu `SNR ≥ 0` và cần độ chính xác tuyến tính cao ở tín hiệu mạnh (`RSSI > -100 dBm`):
-       `RSSI (dBm) = -164 + (16 × pktRssi) / 15`
-     - Ở mức cơ bản (như trong `SX1278_GetPacketRSSI()` hiện tại):
-       `RSSI (dBm) = -164 + pktRssi`
+$$\text{SNR (dB)} = \frac{\text{PacketSnr}_{\text{2's complement}}}{4} = \text{PacketSnr} \times 0.25$$
+
+2. **Tính RSSI của gói tin (Packet Strength, dBm)**:
+   - Với **SX1278** dùng cổng tần số thấp (LF port, < 525 MHz), hằng số nền là **-164** (với cổng HF 868/915 MHz trên SX1276 là -157).
+   - Khi $SNR < 0$ (tín hiệu nằm dưới ngưỡng nhiễu nền):
+
+$$\text{RSSI (dBm)} = -164 + \text{PacketRssi} + \text{PacketSnr} \times 0.25$$
+
+   - Khi SNR ≥ 0 và cần độ chính xác tuyến tính cao ở tín hiệu mạnh (RSSI > -100 dBm):
+
+$$\text{RSSI (dBm)} = -164 + \frac{16}{15} \times \text{PacketRssi}$$
 
 ```c
 // Tính toán RSSI và SNR đầy đủ theo Section 3.5.5 Datasheet SX1278 (LF Band < 525 MHz)

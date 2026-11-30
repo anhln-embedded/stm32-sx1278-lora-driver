@@ -306,4 +306,4 @@ Mọi bit trong `RegIrqFlags` đều có cơ chế **Write-1-to-Clear (rc)**: mu
 
 ---
 
-⬅️ [Bài 02: Kiến trúc phần cứng Semtech SX1278 và ghép nối STM32F103](/chuyen-de/lora-sx1278/bai-02-kien-truc-phan-cung-sx1278-va-stm32) | ➡️ [Bài 04: Máy trạng thái, quy trình khởi tạo, truyền nhận và tính RSSI/SNR](/chuyen-de/lora-sx1278/bai-04-quy-trinh-khoi-tao-truyen-nhan-va-rssi-snr)
+👉 **Bài tiếp theo: Bài 04 — Máy trạng thái, quy trình khởi tạo, truyền nhận và tính RSSI/SNR**

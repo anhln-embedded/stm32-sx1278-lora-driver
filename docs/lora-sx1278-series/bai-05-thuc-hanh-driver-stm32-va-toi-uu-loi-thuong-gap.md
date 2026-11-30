@@ -211,4 +211,4 @@ Nền tảng này giúp bạn tự tin mở rộng sang các hệ thống phức
 
 ---
 
-⬅️ [Bài 04: Máy trạng thái, quy trình khởi tạo, truyền nhận và tính RSSI/SNR](/chuyen-de/lora-sx1278/bai-04-quy-trinh-khoi-tao-truyen-nhan-va-rssi-snr) | 🏠 [Về Mục lục Chuyên đề](/chuyen-de/lora-sx1278/index)
+👉 **Hoàn thành chuyên đề: LoRa & Driver SX1278 trên STM32F103**

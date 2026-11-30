@@ -88,7 +88,11 @@ uint8_t SX1278_Init(const SX1278_Config_t *config)
 
 ### 2.1 Cài đặt tần số sóng mang và công suất phát
 
-Theo mục **4.1.4** của Datasheet, bộ tổng hợp tần số Fractional-N PLL có độ phân giải cố định `FSTEP = 32 MHz / 2^19 ≈ 61.035 Hz`. Để tránh tràn số 32-bit khi nhân, phải ép kiểu `uint64_t`:
+Theo mục **4.1.4** của Datasheet, bộ tổng hợp tần số Fractional-N PLL có bước tần cố định $F_{STEP} = \frac{32\text{ MHz}}{2^{19}} \approx 61.035\text{ Hz}$ và tần số sóng mang $F_{RF}$ được tính theo công thức:
+
+$$F_{STEP} = \frac{F_{XOSC}}{2^{19}}, \qquad F_{RF} = F_{STEP} \times \text{Frf}(23:0)$$
+
+Để tránh tràn số 32-bit khi tính giá trị `Frf` từ tần số `freq` (Hz), phải ép kiểu `uint64_t`:
 
 ```c
 // Cài đặt tần số sóng mang (Hz), ví dụ 433000000 -> 0x6C4000
@@ -301,13 +305,18 @@ uint8_t SX1278_Receive(uint8_t *buffer, uint8_t maxLength, SX1278_PacketInfo_t *
 
 ### 5.1 Tính RSSI và SNR theo Section 3.5.5 Datasheet
 
-- **SNR (`dB`)**: Đọc `RegPktSnrValue` (`0x19`) dạng số có dấu 8-bit:
-  `SNR (dB) = ((int8_t)ReadReg(0x19)) × 0.25`
-- **RSSI trên SX1278 (cổng Low Frequency `< 525 MHz`, hằng số nền `-164`)**:
-  - Khi `SNR < 0` (tín hiệu yếu dưới nền nhiễu):
-    `RSSI (dBm) = -164 + PacketRssi + SNR`
-  - Khi `SNR ≥ 0` (tín hiệu mạnh, hiệu chỉnh độ dốc `16/15` theo Note 3 mục 3.5.5):
-    `RSSI (dBm) = -164 + (16 × PacketRssi) / 15`
+- **SNR (dB)**: Đọc `RegPktSnrValue` (`0x19`) dạng số nguyên có dấu 8-bit (`int8_t`):
+
+$$\text{SNR (dB)} = \frac{\text{PacketSnr}_{\text{2's complement}}}{4} = \text{PacketSnr} \times 0.25$$
+
+- **RSSI trên SX1278 (cổng Low Frequency < 525 MHz, hằng số nền -164)**:
+  - Khi $SNR < 0$ (tín hiệu yếu nằm dưới nền nhiễu):
+
+$$\text{RSSI (dBm)} = -164 + \text{PacketRssi} + \text{PacketSnr} \times 0.25$$
+
+  - Khi SNR ≥ 0 (tín hiệu mạnh, hiệu chỉnh độ dốc 16/15 theo Note 3 mục 3.5.5):
+
+$$\text{RSSI (dBm)} = -164 + \frac{16}{15} \times \text{PacketRssi}$$
 
 ```c
 // Tính SNR (dB) và RSSI (dBm) chính xác cho băng tần LF của SX1278
@@ -363,4 +372,4 @@ uint8_t SX1278_CheckChannelActivity(void)
 
 ---
 
-⬅️ [Bài 03: Giao thức SPI, bản đồ thanh ghi và FIFO 256 byte trên SX1278](/chuyen-de/lora-sx1278/bai-03-giao-tiep-spi-va-ban-do-thanh-ghi-sx1278) | ➡️ [Bài 05: Thực hành xây dựng ứng dụng LoRa trên STM32F103 và xử lý lỗi thực chiến](/chuyen-de/lora-sx1278/bai-05-thuc-hanh-driver-stm32-va-toi-uu-loi-thuong-gap)
+👉 **Bài tiếp theo: Bài 05 — Thực hành xây dựng ứng dụng LoRa trên STM32F103 và xử lý lỗi thực chiến**
